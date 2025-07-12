@@ -2,15 +2,15 @@ name: Run AQI Feature Pipeline
 
 on:
   schedule:
-    - cron: '0 * * * *'  # Runs every hour (UTC)
-  workflow_dispatch:      # Allow manual trigger
+    - cron: '*/30 * * * *'  # Runs every 30 minutes UTC
+  workflow_dispatch:
 
 jobs:
   run-pipeline:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout repo
+    - name: Checkout repository
       uses: actions/checkout@v3
 
     - name: Set up Python
@@ -19,9 +19,17 @@ jobs:
         python-version: '3.10'
 
     - name: Install dependencies
-      run: pip install requests pandas
+      run: |
+        pip install requests pandas
 
-    - name: Run pipeline
+    - name: Download previous CSV artifact
+      uses: actions/download-artifact@v4
+      with:
+        name: feature-data
+        path: .
+      continue-on-error: true  # Prevent failure on first run
+
+    - name: Run pipeline and append to CSV
       env:
         OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
         AQICN_TOKEN: ${{ secrets.AQICN_TOKEN }}
@@ -29,3 +37,9 @@ jobs:
         echo "OPENWEATHER_API_KEY='${OPENWEATHER_API_KEY}'" > env.py
         echo "AQICN_TOKEN='${AQICN_TOKEN}'" >> env.py
         python feature_pipeline.py
+
+    - name: Upload CSV artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: feature-data
+        path: feature_store.csv
