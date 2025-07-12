@@ -38,8 +38,8 @@ jobs:
         echo "AQICN_TOKEN='${AQICN_TOKEN}'" >> env.py
         python feature_pipeline.py
 
-    - name: Upload CSV artifact
+    - name: Upload CSV artifact with timestamp
       uses: actions/upload-artifact@v4
       with:
-        name: feature-data
+        name: feature-data-${{ github.run_id }}
         path: feature_store.csv
