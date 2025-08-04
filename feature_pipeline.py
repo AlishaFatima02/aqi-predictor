@@ -72,7 +72,7 @@ def save_to_feature_store(row, filename=FEATURE_STORE):
     else:
         df = df_new
     df.to_csv(filename, index=False)
-    print(f"✅ Row added. Total rows now: {len(df)}")
+    print(f" Row added. Total rows now: {len(df)}")
 
 # --------- MAIN PIPELINE ---------
 
@@ -99,3 +99,4 @@ def run_feature_pipeline():
 
 if __name__ == '__main__':
     run_feature_pipeline()
+
