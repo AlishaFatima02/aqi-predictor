@@ -2,7 +2,8 @@ Click on the Streamlit app local link to run the app.
 This is the public URL: https://aqi-predictor-f5eigfjvwg2x8anrbxpdk2.streamlit.app/  
 
 You will be asked to enter the GitHub token:  
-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  
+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
 
 After doing that, wait for 2 to 3 minutes.  
 It will fetch the last 60 runs from the CI/CD pipeline and display the result.  
+
