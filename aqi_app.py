@@ -76,7 +76,6 @@ model = load_model()
 # ------------------- Fetch Feature Stores from Last N Runs -------------------
 def fetch_last_feature_dfs(repo, token, num_runs=60):
     headers = {"Authorization": f"token {token}"}
-    response = requests.get(url, headers=headers)
     feature_dfs = []
     count = 0
     page = 1
@@ -191,6 +190,7 @@ if token:
         st.error("Could not fetch any feature_store artifacts from GitHub.")
 else:
     st.info("Please enter your GitHub token to continue.")
+
 
 
 
